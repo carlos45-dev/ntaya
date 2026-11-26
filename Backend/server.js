@@ -55,18 +55,99 @@ const app = express();
 app.use(cors({ origin: FRONTEND_ORIGIN?.split(",").map((origin) => origin.trim()) }));
 app.use(express.json());
 
+function createAuthClient() {
+  return createClient(SUPABASE_URL, SUPABASE_SECRET_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+function sessionResponse(session) {
+  return {
+    access_token: session.access_token,
+    refresh_token: session.refresh_token,
+    expires_at: session.expires_at ?? Math.floor(Date.now() / 1000) + session.expires_in,
+  };
+}
+
+function isAdmin(user) {
+  return user?.app_metadata?.role === "admin";
+}
+
+// Admin sign-in: Supabase verifies the password; only admin sessions are returned.
+app.post("/auth/login", async (req, res) => {
+  const { email, password } = req.body ?? {};
+  if (
+    typeof email !== "string" ||
+    !email.trim() ||
+    typeof password !== "string" ||
+    !password
+  ) {
+    return res.status(400).json({ error: "Email and password are required" });
+  }
+
+  const authClient = createAuthClient();
+  const { data, error } = await authClient.auth.signInWithPassword({
+    email: email.trim(),
+    password,
+  });
+  if (error?.status === 429) {
+    return res.status(429).json({ error: "Too many sign-in attempts. Please try again later." });
+  }
+  if (error && (!error.status || error.status >= 500)) throw error;
+  if (error || !data.session || !data.user) {
+    return res.status(401).json({ error: "Email or password is incorrect" });
+  }
+  if (!isAdmin(data.user)) {
+    await authClient.auth.signOut({ scope: "local" });
+    return res.status(403).json({ error: "Admins only" });
+  }
+
+  res.json(sessionResponse(data.session));
+});
+
+// Refreshes an expiring admin session using its Supabase refresh token.
+app.post("/auth/refresh", async (req, res) => {
+  const { refresh_token: refreshToken } = req.body ?? {};
+  if (typeof refreshToken !== "string" || !refreshToken) {
+    return res.status(400).json({ error: "Refresh token is required" });
+  }
+
+  const authClient = createAuthClient();
+  const { data, error } = await authClient.auth.refreshSession({
+    refresh_token: refreshToken,
+  });
+  if (error?.status === 429) {
+    return res.status(429).json({ error: "Too many refresh attempts. Please try again later." });
+  }
+  if (error && (!error.status || error.status >= 500)) throw error;
+  if (error || !data.session || !data.user) {
+    return res.status(401).json({ error: "Session expired. Please sign in again." });
+  }
+  if (!isAdmin(data.user)) {
+    await authClient.auth.signOut({ scope: "local" });
+    return res.status(403).json({ error: "Admins only" });
+  }
+
+  res.json(sessionResponse(data.session));
+});
+
 // Lets the request through only for a signed-in admin
 async function requireAdmin(req, res, next) {
-  const token = req.headers.authorization?.replace("Bearer ", "");
+  const token = req.headers.authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) return res.status(401).json({ error: "Sign in first" });
 
   const { data, error } = await supabase.auth.getUser(token);
   if (error) return res.status(401).json({ error: "Invalid or expired sign-in" });
-  if (!data.user || data.user.app_metadata?.role !== "admin") {
+  if (!isAdmin(data.user)) {
     return res.status(403).json({ error: "Admins only" });
   }
+  req.adminUser = data.user;
   next();
 }
+
+app.get("/auth/me", requireAdmin, (req, res) => {
+  res.json({ id: req.adminUser.id, email: req.adminUser.email });
+});
 
 // A valid [latitude, longitude] pair
 function isPosition(p) {
