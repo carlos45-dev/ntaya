@@ -8,6 +8,8 @@ const {
   SUPABASE_URL,
   SUPABASE_SECRET_KEY,
   FRONTEND_ORIGIN,
+  REPORTER_ORIGIN,
+  ADMIN_ORIGIN,
   CLOUDINARY_CLOUD_NAME,
   CLOUDINARY_API_KEY,
   CLOUDINARY_API_SECRET,
@@ -51,18 +53,35 @@ const uploadPhoto = multer({
 }).single("photo");
 
 const app = express();
-const allowedOrigins = new Set([
-  "https://ntaya-admin.vercel.app",
-  ...(FRONTEND_ORIGIN ?? "")
-    .split(",")
-    .map((origin) => origin.trim().replace(/\/+$/, ""))
-    .filter(Boolean),
-]);
+const originGroups = [FRONTEND_ORIGIN, REPORTER_ORIGIN, ADMIN_ORIGIN];
+const allowedOrigins = new Set(
+  [
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "https://ntaya-admin.vercel.app",
+    ...originGroups.flatMap((value) =>
+      (value ?? "")
+        .split(",")
+        .map((origin) => origin.trim().replace(/\/+$/, ""))
+        .filter(Boolean)
+    ),
+  ]
+);
 
 app.use(
   cors({
     origin(origin, callback) {
-      callback(null, !origin || allowedOrigins.has(origin));
+      if (
+        !origin ||
+        allowedOrigins.has(origin) ||
+        /^https:\/\/[a-z0-9-]*ntaya[a-z0-9-]*\.vercel\.app$/i.test(origin)
+      ) {
+        callback(null, true);
+        return;
+      }
+      const error = new Error(`Origin not allowed: ${origin}`);
+      error.status = 403;
+      callback(error);
     },
   })
 );
@@ -309,7 +328,9 @@ app.use((error, req, res, next) => {
     "request.size.invalid",
   ].includes(error.type) || isMulterError || error.code === "UNSUPPORTED_IMAGE_TYPE";
   const status =
-    error.code === "LIMIT_FILE_SIZE"
+    error.status === 403
+      ? 403
+      : error.code === "LIMIT_FILE_SIZE"
       ? 413
       : isRequestError
         ? 400
