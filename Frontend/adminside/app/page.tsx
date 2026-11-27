@@ -159,7 +159,7 @@ export default function Home() {
         <section className="flex flex-col gap-3 overflow-y-auto border-r border-[#ddd] p-4 max-[800px]:border-r-0">
           <p>{pending} waiting for review</p>
           {errorMessage && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">
+            <p className="text-sm text-red-700" role="alert">
               {errorMessage}
             </p>
           )}

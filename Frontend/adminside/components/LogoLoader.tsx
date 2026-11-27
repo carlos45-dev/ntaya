@@ -15,6 +15,7 @@ export default function LogoLoader({ className = "" }: LogoLoaderProps) {
         <Image alt="" className="h-full w-full object-cover" fill priority src="/logo.png" />
         <span aria-hidden="true" className="logo-loader__overlay" />
       </span>
+      <span aria-hidden="true" className="logo-loader__ring" />
     </span>
   );
 }
