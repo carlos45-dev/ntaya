@@ -138,7 +138,7 @@ export default function ReportForm() {
           {/* Left: photo upload */}
           <div className="flex flex-col gap-2">
             <span className="text-sm font-semibold text-gray-700">
-              Attach Photograph (Optional)
+              Attach Photograph 
             </span>
 
             <div
