@@ -59,11 +59,8 @@ export default function ReportForm() {
       const formData = new FormData();
 
       formData.append("description", description);
-
-      formData.append(
-        "submitted",
-        JSON.stringify(coordinates)
-      );
+      formData.append("latitude", String(coordinates[0]));
+      formData.append("longitude", String(coordinates[1]));
 
       if (photo) {
         formData.append("photo", photo);
