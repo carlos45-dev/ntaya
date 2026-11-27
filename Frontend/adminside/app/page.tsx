@@ -114,7 +114,7 @@ export default function Home() {
 
   if (isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-green-50 via-gray-50 to-white">
+      <main className="flex min-h-dvh items-center justify-center bg-white">
         <LogoLoader className="h-28 w-28" />
       </main>
     );
@@ -122,7 +122,7 @@ export default function Home() {
 
   if (!reports.length) {
     return (
-      <main className="flex min-h-screen flex-col bg-white font-sans text-[#17201b]">
+      <main className="flex min-h-dvh flex-col bg-white font-sans text-[#17201b]">
         <header className="flex items-center justify-between border-b border-[#ddd] px-5 py-[14px] text-lg font-semibold">
           Dumping Reports Admin
           <button
