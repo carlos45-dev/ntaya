@@ -1,5 +1,10 @@
-import RolePage from "../../components/RolePage";
 
-export default function ReporterPage() {
-  return <RolePage message="this is the reporter side" />;
+import ReportForm from "@/components/ReportForm";
+
+export default function ReportPage() {
+  return (
+    <main>
+      <ReportForm />
+    </main>
+  );
 }
