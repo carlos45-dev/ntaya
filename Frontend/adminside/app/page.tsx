@@ -10,7 +10,9 @@ import {
   AuthenticationError,
   clearAdminSession,
   getApiError,
+  readAdminSession,
 } from "./auth";
+import LogoLoader from "../components/LogoLoader";
 
 // Leaflet needs the browser's window object, so skip server rendering
 const MapView = dynamic(() => import("../components/mapview/Mapview"), { ssr: false });
@@ -28,6 +30,11 @@ export default function Home() {
     let isCurrent = true;
 
     async function loadReports() {
+      if (!readAdminSession()) {
+        router.replace("/login");
+        return;
+      }
+
       try {
         const response = await apiFetch("/reports");
         if (response.status === 401 || response.status === 403) {
@@ -107,8 +114,8 @@ export default function Home() {
 
   if (isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center">
-        <p role="status">Loading reports...</p>
+      <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-green-50 via-gray-50 to-white">
+        <LogoLoader className="h-28 w-28" />
       </main>
     );
   }
@@ -152,7 +159,7 @@ export default function Home() {
         <section className="flex flex-col gap-3 overflow-y-auto border-r border-[#ddd] p-4 max-[800px]:border-r-0">
           <p>{pending} waiting for review</p>
           {errorMessage && (
-            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">
+            <p className="text-sm text-red-700" role="alert">
               {errorMessage}
             </p>
           )}

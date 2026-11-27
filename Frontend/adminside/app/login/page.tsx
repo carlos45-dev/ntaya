@@ -63,10 +63,10 @@ export default function AdminLoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-green-50 via-gray-50 to-white px-4 py-12 text-gray-900">
       <section className="w-full max-w-md rounded-3xl border border-gray-100 bg-white px-7 py-10 shadow-xl shadow-green-950/5 sm:px-10 sm:py-12">
         <div className="mb-9 flex flex-col items-center text-center">
-          <div className="mb-5 h-28 w-28 overflow-hidden rounded-full ring-4 ring-green-50">
+          <div className="mb-5 h-28 w-28 rounded-full ring-4 ring-green-50">
             <Image
               alt="Ntaya"
-              className="h-full w-full object-cover"
+              className="h-full w-full rounded-full object-cover"
               height={785}
               priority
               src="/logo.png"
@@ -79,7 +79,7 @@ export default function AdminLoginPage() {
         </div>
 
         {errorMessage && (
-          <p className="mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">
+          <p className="mt-5 text-sm text-red-700" role="alert">
             {errorMessage}
           </p>
         )}
@@ -168,25 +168,19 @@ export default function AdminLoginPage() {
             {isSubmitting ? (
               <svg
                 aria-hidden="true"
-                className="mx-auto h-5 w-5 animate-spin"
-                fill="none"
+                className="loading-spinner mx-auto"
                 viewBox="0 0 24 24"
               >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                />
-                <path
-                  className="opacity-75"
-                  d="M4 12a8 8 0 018-8"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="4"
-                />
+                <g stroke="currentColor" strokeLinecap="round" strokeWidth="2.5">
+                  <path d="M12 6v2" />
+                  <path d="M12 6v2" opacity=".85" transform="rotate(45 12 12)" />
+                  <path d="M12 6v2" opacity=".7" transform="rotate(90 12 12)" />
+                  <path d="M12 6v2" opacity=".55" transform="rotate(135 12 12)" />
+                  <path d="M12 6v2" opacity=".4" transform="rotate(180 12 12)" />
+                  <path d="M12 6v2" opacity=".3" transform="rotate(225 12 12)" />
+                  <path d="M12 6v2" opacity=".2" transform="rotate(270 12 12)" />
+                  <path d="M12 6v2" opacity=".1" transform="rotate(315 12 12)" />
+                </g>
               </svg>
             ) : (
               "Sign in"
