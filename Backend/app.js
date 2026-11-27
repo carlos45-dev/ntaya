@@ -51,7 +51,21 @@ const uploadPhoto = multer({
 }).single("photo");
 
 const app = express();
-app.use(cors({ origin: FRONTEND_ORIGIN?.split(",").map((origin) => origin.trim()) }));
+const allowedOrigins = new Set([
+  "https://ntaya-admin.vercel.app",
+  ...(FRONTEND_ORIGIN ?? "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
+]);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      callback(null, !origin || allowedOrigins.has(origin));
+    },
+  })
+);
 app.use(express.json());
 
 function createAuthClient() {

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { API_BASE_URL, saveAdminSession, type AdminSession } from "../auth";
+import LogoLoader from "../../components/LogoLoader";
 
 function isAdminSession(value: unknown): value is AdminSession {
   if (!value || typeof value !== "object") return false;
@@ -64,14 +65,18 @@ export default function AdminLoginPage() {
       <section className="w-full max-w-md rounded-3xl border border-gray-100 bg-white px-7 py-10 shadow-xl shadow-green-950/5 sm:px-10 sm:py-12">
         <div className="mb-9 flex flex-col items-center text-center">
           <div className="mb-5 h-28 w-28 overflow-hidden rounded-full ring-4 ring-green-50">
-            <Image
-              alt="Ntaya"
-              className="h-full w-full object-cover"
-              height={785}
-              priority
-              src="/logo.png"
-              width={1046}
-            />
+            {isSubmitting ? (
+              <LogoLoader className="h-full w-full" />
+            ) : (
+              <Image
+                alt="Ntaya"
+                className="h-full w-full object-cover"
+                height={785}
+                priority
+                src="/logo.png"
+                width={1046}
+              />
+            )}
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">
             Admin portal
@@ -166,28 +171,7 @@ export default function AdminLoginPage() {
             type="submit"
           >
             {isSubmitting ? (
-              <svg
-                aria-hidden="true"
-                className="mx-auto h-5 w-5 animate-spin"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                />
-                <path
-                  className="opacity-75"
-                  d="M4 12a8 8 0 018-8"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeWidth="4"
-                />
-              </svg>
+              <span className="sr-only">Signing in</span>
             ) : (
               "Sign in"
             )}
