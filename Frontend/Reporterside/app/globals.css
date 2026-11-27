@@ -1,4 +1,6 @@
 
+@import "tailwindcss";
+
 * {
   box-sizing: border-box;
 }
@@ -19,7 +21,7 @@ body {
 }
 
 .report-container h2 {
-  color: #166534;
+  color: #228B22;
   margin-bottom: 10px;
 }
 
@@ -60,7 +62,7 @@ body {
 }
 
 .submit-btn {
-  background: #15803d;
+  background: #228B22;
   width: 100%;
 }
 

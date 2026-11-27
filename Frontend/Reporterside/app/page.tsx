@@ -1,9 +1,13 @@
-import ReportForm from "@/components/ReportForm";
-
-export default function HomePage() {
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import HowItWorks from "@/components/HowItWorks ";
+export default function Home() {
   return (
-    <main>
-      <ReportForm />
-    </main>
+    <>
+      <Header />
+      <Hero />
+      <HowItWorks />
+
+    </>
   );
 }

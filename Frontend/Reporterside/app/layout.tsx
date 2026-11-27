@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "NTAYA GIS Reporter",
   description: "Submit a GIS report and its location",
+  icons: {
+    icon: "/logo.png?v=7c4fc4f776cd",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
