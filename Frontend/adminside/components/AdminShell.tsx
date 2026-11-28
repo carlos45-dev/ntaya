@@ -35,7 +35,7 @@ export default function AdminShell({
   const link = (href: string) =>
     `whitespace-nowrap rounded-lg px-3 py-3 text-sm ${
       pathname === href
-        ? "bg-[#eaf0e6] font-semibold text-[#264213]"
+        ? "bg-[#264213] font-semibold text-white"
         : "text-[#264213] hover:bg-[#eaf0e6]"
     }`;
 

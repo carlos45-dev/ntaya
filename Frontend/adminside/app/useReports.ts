@@ -58,7 +58,7 @@ export function useReports() {
     };
   }, [router]);
 
-  async function updateReport(report: Report, changes: Partial<Report>) {
+  async function updateReport(report: Report, changes: Partial<Report>): Promise<boolean> {
     const updatedValues = {
       corrected: changes.corrected === undefined ? report.corrected : changes.corrected,
       status: changes.status ?? report.status,
@@ -73,7 +73,7 @@ export function useReports() {
       if (response.status === 401 || response.status === 403) {
         clearAdminSession();
         router.replace("/login");
-        return;
+          return false;
       }
       if (!response.ok) throw new Error(await getApiError(response));
 
@@ -82,6 +82,7 @@ export function useReports() {
         current.map((r) => (r.id === updatedReport.id ? updatedReport : r))
       );
       setErrorMessage(null);
+      return true;
     } catch (error) {
       if (error instanceof AuthenticationError) {
         clearAdminSession();
@@ -89,6 +90,7 @@ export function useReports() {
       } else {
         setErrorMessage(error instanceof Error ? error.message : "Could not update report");
       }
+      return false;
     }
   }
 

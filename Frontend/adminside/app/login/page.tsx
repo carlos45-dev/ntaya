@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { API_BASE_URL, saveAdminSession, type AdminSession } from "../auth";
+import Spinner from "../../components/Spinner";
 
 function isAdminSession(value: unknown): value is AdminSession {
   if (!value || typeof value !== "object") return false;
@@ -166,22 +167,7 @@ export default function AdminLoginPage() {
             type="submit"
           >
             {isSubmitting ? (
-              <svg
-                aria-hidden="true"
-                className="loading-spinner mx-auto"
-                viewBox="0 0 24 24"
-              >
-                <g stroke="currentColor" strokeLinecap="round" strokeWidth="2.5">
-                  <path d="M12 6v2" />
-                  <path d="M12 6v2" opacity=".85" transform="rotate(45 12 12)" />
-                  <path d="M12 6v2" opacity=".7" transform="rotate(90 12 12)" />
-                  <path d="M12 6v2" opacity=".55" transform="rotate(135 12 12)" />
-                  <path d="M12 6v2" opacity=".4" transform="rotate(180 12 12)" />
-                  <path d="M12 6v2" opacity=".3" transform="rotate(225 12 12)" />
-                  <path d="M12 6v2" opacity=".2" transform="rotate(270 12 12)" />
-                  <path d="M12 6v2" opacity=".1" transform="rotate(315 12 12)" />
-                </g>
-              </svg>
+              <Spinner className="mx-auto h-6 w-6" />
             ) : (
               "Sign in"
             )}

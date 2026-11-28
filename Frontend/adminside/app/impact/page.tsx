@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { useSites } from "../analysis/useSites";
 import { BUFFERS, insideBuffer } from "../analysis/geo";
 import AdminShell from "../../components/AdminShell";
-
 const AnalysisMap = dynamic(() => import("../../components/AnalysisMap"), { ssr: false });
 
 const chip = (on: boolean) =>
@@ -30,6 +29,7 @@ export default function ImpactPage() {
         }
       : null;
   const yesNo = (value: boolean) => (value ? "Yes" : "No");
+
 
   return (
     <AdminShell

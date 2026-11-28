@@ -6,6 +6,7 @@ import type { Position } from "./data/data";
 import { statusColors } from "./data/data";
 import { useReports } from "./useReports";
 import AdminShell from "../components/AdminShell";
+import Spinner from "../components/Spinner";
 
 // Leaflet needs the browser's window object, so skip server rendering
 const MapView = dynamic(() => import("../components/mapview/Mapview"), { ssr: false });
@@ -15,6 +16,8 @@ const format = (p: Position) => p.map((n) => n.toFixed(6)).join(", ");
 export default function Home() {
   const { reports, isLoading, errorMessage, updateReport, signOut } = useReports();
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
   const selected = reports.find((r) => r.id === selectedId) ?? reports[0];
   const count = (status: string) => reports.filter((r) => r.status === status).length;
@@ -45,16 +48,27 @@ export default function Home() {
       {!selected ? (
         !errorMessage && <p className="p-6">No reports have been submitted yet.</p>
       ) : (
-        <main className="grid flex-1 grid-cols-1 lg:min-h-0 lg:grid-cols-[230px_minmax(0,1fr)_290px] lg:grid-rows-[minmax(0,1fr)]">
+        <main className="grid flex-1 grid-cols-1 gap-3 p-4 lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[minmax(0,1fr)_76px] lg:gap-3 lg:p-5">
+          <section className="isolate order-1 min-h-[55vh] min-w-0 overflow-hidden rounded-xl border border-[#e3e7e0] lg:col-start-1 lg:row-start-1 lg:min-h-0">
+            <MapView
+              reports={reports}
+              selectedId={selected.id}
+              onSelect={setSelectedId}
+              onMove={(position) =>
+                void updateReport(selected, { corrected: position, status: "Pending" })
+              }
+            />
+          </section>
+
           <section
             aria-label="Report list"
-            className="flex max-h-72 flex-col gap-2 overflow-y-auto border-[#e3e7e0] p-4 lg:max-h-none lg:border-r"
+            className="order-2 flex max-h-36 min-w-0 flex-row gap-1.5 overflow-x-auto overflow-y-hidden rounded-xl border border-[#e3e7e0] p-1.5 lg:col-start-1 lg:row-start-2 lg:max-h-none"
           >
             {reports.map((r) => (
               <button
                 key={r.id}
                 aria-pressed={r.id === selected.id}
-                className={`flex shrink-0 cursor-pointer flex-col gap-1 rounded-xl border-2 px-3 py-2.5 text-left ${
+                className={`flex w-44 shrink-0 cursor-pointer flex-col gap-0 rounded-lg border px-2 py-1 text-left text-[11px] leading-tight ${
                   r.id === selected.id
                     ? "border-[#264213] bg-[#eaf0e6]"
                     : "border-[#e3e7e0] bg-white"
@@ -72,18 +86,7 @@ export default function Home() {
             ))}
           </section>
 
-          <section className="isolate h-[60vh] min-w-0 lg:h-auto">
-            <MapView
-              reports={reports}
-              selectedId={selected.id}
-              onSelect={setSelectedId}
-              onMove={(position) =>
-                void updateReport(selected, { corrected: position, status: "Pending" })
-              }
-            />
-          </section>
-
-          <aside className="flex flex-col gap-3 overflow-y-auto border-[#e3e7e0] p-4 lg:border-l">
+          <aside className="order-3 flex min-h-0 flex-col gap-3 overflow-y-auto rounded-xl border border-[#e3e7e0] p-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <h2 className="text-lg font-semibold">Report #{selected.id}</h2>
             {selected.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -108,16 +111,26 @@ export default function Home() {
               <br />
               {selected.corrected ? format(selected.corrected) : "Not moved yet"}
             </p>
+            {saveMessage && (
+              <p className="text-sm font-medium text-[#264213]" role="status">
+                {saveMessage}
+              </p>
+            )}
             <button
-              className="shrink-0 cursor-pointer rounded-full bg-[#264213] p-3 font-semibold text-white hover:bg-[#1b300d]"
-              onClick={() =>
-                void updateReport(selected, {
+              disabled={isSaving}
+              className="shrink-0 cursor-pointer rounded-full bg-[#264213] p-3 font-semibold text-white hover:bg-[#1b300d] disabled:cursor-wait disabled:opacity-70"
+              onClick={async () => {
+                setIsSaving(true);
+                setSaveMessage(null);
+                const succeeded = await updateReport(selected, {
                   corrected: selected.corrected ?? selected.submitted,
                   status: "Verified",
-                })
-              }
+                });
+                setIsSaving(false);
+                setSaveMessage(succeeded ? `Report #${selected.id} saved and verified.` : null);
+              }}
             >
-              Save and verify
+              {isSaving ? <Spinner className="mx-auto h-6 w-6" /> : "Save and verify"}
             </button>
             <div className="flex gap-2">
               <button

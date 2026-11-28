@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import {
   Circle,
   CircleMarker,
@@ -15,8 +16,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Position } from "../app/data/data";
 
-type Props = {
-  // The map zooms to these points whenever fitKey changes
+type AnalysisMapProps = {
   fit: Position[];
   fitKey: string;
   dots?: { id: number; position: Position; filled: boolean }[];
@@ -98,9 +98,10 @@ export default function AnalysisMap({
   sites = [],
   water = [],
   schools = [],
-}: Props) {
+}: AnalysisMapProps) {
+  const pathname = usePathname();
   return (
-    <MapContainer center={fit[0] ?? [-15.786, 35.006]} zoom={14} style={{ height: "100%" }}>
+    <MapContainer key={pathname} center={fit[0] ?? [-15.786, 35.006]} zoom={14} style={{ height: "100%" }}>
       <MapTiles />
       <Fit points={fit} fitKey={fitKey} />
 
