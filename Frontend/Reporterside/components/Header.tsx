@@ -26,7 +26,7 @@ export default function Header() {
             href="/report"
             className="inline-flex shrink-0 items-center gap-2 px-5 sm:px-6 py-3 bg-[#228B22] text-white rounded-full text-sm font-medium hover:bg-[#1E7A1E] hover:shadow-lg transition duration-300 group"
           >
-            Report Now
+            Keep Your City Clean
             <ArrowRight
               size={16}
               strokeWidth={2.5}
