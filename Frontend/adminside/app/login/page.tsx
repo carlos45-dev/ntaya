@@ -60,7 +60,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-green-50 via-gray-50 to-white px-4 py-12 text-gray-900">
+    <main className="flex min-h-dvh items-center justify-center bg-white px-4 py-12 text-gray-900">
       <section className="w-full max-w-md rounded-3xl border border-gray-100 bg-white px-7 py-10 shadow-xl shadow-green-950/5 sm:px-10 sm:py-12">
         <div className="mb-9 flex flex-col items-center text-center">
           <div className="mb-5 h-28 w-28 rounded-full ring-4 ring-green-50">
