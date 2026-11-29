@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useSites } from "../analysis/useSites";
 import { BUFFERS, insideBuffer } from "../analysis/geo";
 import AdminShell from "../../components/AdminShell";
+import Spinner from "../../components/Spinner";
 const AnalysisMap = dynamic(() => import("../../components/AnalysisMap"), { ssr: false });
 
 const chip = (on: boolean) =>
@@ -70,7 +71,11 @@ export default function ImpactPage() {
             <p>No hotspots yet. Verify more reports, then check the Hotspots screen.</p>
           )}
           {hotspots.length > 0 && !features && !featuresError && (
-            <p role="status">Loading roads, water, schools and buildings...</p>
+            <Spinner
+              centered
+              className="h-9 w-9 text-[#264213]"
+              message="Loading roads, water, schools and buildings..."
+            />
           )}
           {featuresError && (
             <>
