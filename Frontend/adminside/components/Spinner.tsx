@@ -1,5 +1,15 @@
-export default function Spinner({ className = "h-6 w-6" }: { className?: string }) {
-  return (
+type SpinnerProps = {
+  className?: string;
+  centered?: boolean;
+  message?: string;
+};
+
+export default function Spinner({
+  className = "h-6 w-6",
+  centered = false,
+  message,
+}: SpinnerProps) {
+  const spinner = (
     <svg
       viewBox="0 0 24 24"
       className={`${className} animate-spin`}
@@ -20,5 +30,18 @@ export default function Spinner({ className = "h-6 w-6" }: { className?: string 
         />
       ))}
     </svg>
+  );
+
+  if (!centered) return spinner;
+
+  return (
+    <span
+      aria-label={message ? undefined : "Loading"}
+      className="flex min-h-[50vh] w-full flex-1 flex-col items-center justify-center gap-2 text-center"
+      role="status"
+    >
+      {spinner}
+      {message && <span>{message}</span>}
+    </span>
   );
 }

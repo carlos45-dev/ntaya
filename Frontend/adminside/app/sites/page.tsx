@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSites } from "../analysis/useSites";
 import AdminShell from "../../components/AdminShell";
+import Spinner from "../../components/Spinner";
 const AnalysisMap = dynamic(() => import("../../components/AnalysisMap"), { ssr: false });
 
 export default function SitesPage() {
@@ -59,7 +60,11 @@ export default function SitesPage() {
             <p>No hotspots yet. Verify more reports, then check the Hotspots screen.</p>
           )}
           {hotspots.length > 0 && !features && !featuresError && (
-            <p role="status">Loading roads, water and schools...</p>
+            <Spinner
+              centered
+              className="h-9 w-9 text-[#264213]"
+              message="Loading roads, water and schools..."
+            />
           )}
           {featuresError && (
             <>
