@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useSites } from "../analysis/useSites";
 import AdminShell from "../../components/AdminShell";
-
 const AnalysisMap = dynamic(() => import("../../components/AnalysisMap"), { ssr: false });
 
 export default function SitesPage() {
@@ -15,6 +14,7 @@ export default function SitesPage() {
   } = useSites();
   const [index, setIndex] = useState(0);
   const site = sites[index] ?? sites[0];
+
 
   return (
     <AdminShell
