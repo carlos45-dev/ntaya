@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ImageUp, MapPin, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function ReportForm() {
+  const router = useRouter();
   const [description, setDescription] = useState("");
   const [coordinates, setCoordinates] =
     useState<[number, number] | null>(null);
@@ -18,12 +20,12 @@ export default function ReportForm() {
   const [isError, setIsError] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
-  // Hide the success mark after a short moment
+  // Return home after showing the success mark.
   useEffect(() => {
     if (!submitted) return;
-    const timer = setTimeout(() => setSubmitted(false), 2500);
+    const timer = setTimeout(() => router.replace("/"), 2500);
     return () => clearTimeout(timer);
-  }, [submitted]);
+  }, [submitted, router]);
 
   const showMessage = (text: string, error = false) => {
     setMessage(text);
