@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 export default function Header() {
   return (
@@ -22,17 +21,9 @@ export default function Header() {
             />
           </Link>
 
-          <Link
-            href="/report"
-            className="inline-flex shrink-0 items-center gap-2 px-5 sm:px-6 py-3 bg-[#228B22] text-white rounded-full text-sm font-medium hover:bg-[#1E7A1E] hover:shadow-lg transition duration-300 group"
-          >
-            Keep Your City Clean
-            <ArrowRight
-              size={16}
-              strokeWidth={2.5}
-              className="group-hover:translate-x-1 transition-transform duration-300"
-            />
-          </Link>
+          <div className="inline-flex shrink-0 items-center px-5 sm:px-6 py-3 bg-[#228B22] text-white rounded-full text-sm font-medium">
+            Your Clean City Begins With You
+          </div>
         </div>
       </div>
     </header>
